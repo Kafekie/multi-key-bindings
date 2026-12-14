@@ -6,8 +6,12 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import com.mojang.blaze3d.platform.Window;
+import org.lwjgl.glfw.GLFW;
+
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.Options;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -16,12 +20,12 @@ import us.kenny.mixin.KeyMappingAccessor;
 
 public class ModifierManager {
     private static final List<InputConstants.Key> ALL_MODIFIERS = List.of(
-            InputConstants.Type.KEYBOARD.getOrCreate(InputConstants.KEY_LSHIFT),
-            InputConstants.Type.KEYBOARD.getOrCreate(InputConstants.KEY_RSHIFT),
-            InputConstants.Type.KEYBOARD.getOrCreate(InputConstants.KEY_LCONTROL),
-            InputConstants.Type.KEYBOARD.getOrCreate(InputConstants.KEY_RCONTROL),
-            InputConstants.Type.KEYBOARD.getOrCreate(InputConstants.KEY_LALT),
-            InputConstants.Type.KEYBOARD.getOrCreate(InputConstants.KEY_RALT));
+            InputConstants.Type.KEYSYM.getOrCreate(GLFW.GLFW_KEY_LEFT_SHIFT),
+            InputConstants.Type.KEYSYM.getOrCreate(GLFW.GLFW_KEY_RIGHT_SHIFT),
+            InputConstants.Type.KEYSYM.getOrCreate(GLFW.GLFW_KEY_LEFT_CONTROL),
+            InputConstants.Type.KEYSYM.getOrCreate(GLFW.GLFW_KEY_RIGHT_CONTROL),
+            InputConstants.Type.KEYSYM.getOrCreate(GLFW.GLFW_KEY_LEFT_ALT),
+            InputConstants.Type.KEYSYM.getOrCreate(GLFW.GLFW_KEY_RIGHT_ALT));
     private static final Map<String, List<InputConstants.Key>> KEY_MODIFIERS = new HashMap<>();
 
     /**
@@ -30,8 +34,25 @@ public class ModifierManager {
      * @param key The key to check if it is a modifier.
      */
     public static boolean isModifierKey(InputConstants.Key key) {
-        return ALL_MODIFIERS.contains(key);
+        return key != null && !key.equals(InputConstants.UNKNOWN);
     }
+
+
+
+//    public static boolean isKeyDown(final Window window, final int key) {
+//        return GLFW.glfwGetKey(window.handle(), key) == 1;
+//    }
+public static boolean isAnyKeyDown(Window window, InputConstants.Key key) {
+    if (key.getType() == InputConstants.Type.MOUSE) {
+        return GLFW.glfwGetMouseButton(
+                window.handle(),
+                key.getValue()
+        ) == GLFW.GLFW_PRESS;
+    }
+    return InputConstants.isKeyDown(window, key.getValue());
+}
+
+
 
     /**
      * Checks if the binding's required modifier set is satisfied by the
@@ -43,21 +64,31 @@ public class ModifierManager {
      * @param exact    Held must match required exactly when true; held must be
      *                 a superset of required when false.
      */
+
     public static boolean areModifiersActive(String id, InputConstants.Key boundKey, boolean exact) {
         List<InputConstants.Key> required = KEY_MODIFIERS.getOrDefault(id, List.of());
+        var window = Minecraft.getInstance().getWindow();
 
-        int activeCount = 0;
-        for (InputConstants.Key modifier : ALL_MODIFIERS) {
-            if (modifier.equals(boundKey) || !InputConstants.isKeyDown(modifier.getValue())) {
-                continue;
-            }
-            if (required.contains(modifier)) {
-                activeCount++;
-            } else if (exact) {
+        for (InputConstants.Key modifier : required) {
+            if (modifier.equals(boundKey)) continue;
+
+            if (!isAnyKeyDown(window, modifier)) {
                 return false;
             }
         }
-        return activeCount == required.size();
+
+        if (exact) {
+            for (InputConstants.Key key : ALL_MODIFIERS) {
+                if (key.equals(boundKey)) continue;
+                if (required.contains(key)) continue;
+
+                if (isAnyKeyDown(window, key)) {
+                    return false;
+                }
+            }
+        }
+
+        return true;
     }
 
     /**

@@ -1,32 +1,14 @@
-# Multi Key Bindings
+Unofficial fork of the multi-key-bindings mod I made
 
-[**Github**](https://github.com/kennybc/multi-key-bindings) • [**Modrinth**](https://modrinth.com/mod/multi-key-bindings) • [**CurseForge**](https://www.curseforge.com/minecraft/mc-mods/multi-key-bindings)
+it's only 26.1.2 for now
 
-**Allows players to create multiple keybindings for the same action/function, add modifiers to their binds, and switch between key binding profiles.**
+basically it removed double keybind restriction (like you could only use alt/ctrl/shift + button before but now you can do anything)
+except left mouse button and right mouse button don't work. but extra mouse buttons work.
 
-This mod adds extra functionality to the native key binds screen. Simply click the "+" button next to any key binding and a new binding for the selected action should appear.
-This mod also adds support for modifier keys (left/right) shift, control, and alt.
 
-Key binding profiles let you keep separate sets of bindings and switch between them from the profile dropdown at the bottom of the key binds screen, or with the `/mkb` command. You can also hide key bindings you never use to declutter the screen.
+it's pretty low effort as i did it just for myself bc i hate pressing numbers on keyboard.
+you can use it in big modpack to have extra buttons or to do pvp combos.
 
-![Keybinds Settings](https://cdn.modrinth.com/data/cached_images/e3d7d62a98d18806013a5b2bafb91f62f008a291_0.webp)
+(i personally set up button5 + anything)
 
-## Versions and Compatibility
-
-Created for Minecraft versions 1.20.x, 1.21.x, and 26.x
-
-<br>
-
-> _As of MKB version 1.4.0, there is support for key binding profiles (see `/mkb help` for commands) and for hiding unused key bindings._
-
-<br>
-
-> _As of MKB version 1.3.0, there is support for key bind modifiers (e.g. Shift+K)._
-
-<br>
-
-> _As of MKB version 1.1.0, this is now compatible with Controlling, so you can search and sort all your key bindings in the same screen._
-
-<br>
-
-> _Note that there are niche limitations: e.g. if binding a key to "Pick Block", you will not be able to drag to duplicate a block the way you would be able to with a mouse bind._
+download jar https://drive.google.com/file/d/13L9aq-w3YOmBQdhfGVffgVuSYDNY-58P/view?usp=sharing

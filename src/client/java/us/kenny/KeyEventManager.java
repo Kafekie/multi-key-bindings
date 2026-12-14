@@ -1,6 +1,6 @@
 package us.kenny;
 
-import com.mojang.blaze3d.platform.InputConstants;
+import org.lwjgl.glfw.GLFW;
 
 /**
  * Tracks the GLFW action of the currently in-progress KeyboardHandler.keyPress
@@ -20,6 +20,6 @@ public final class KeyEventManager {
     }
 
     public static boolean isRepeat() {
-        return currentAction == InputConstants.REPEAT;
+        return currentAction == GLFW.GLFW_REPEAT;
     }
 }

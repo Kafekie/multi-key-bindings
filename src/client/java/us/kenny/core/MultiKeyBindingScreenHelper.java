@@ -10,6 +10,7 @@ import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.util.Util;
 
+import org.lwjgl.glfw.GLFW;
 import us.kenny.ModifierManager;
 import us.kenny.MultiKeyBindingManager;
 import us.kenny.mixin.KeyMappingAccessor;
@@ -18,6 +19,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
+
+import static org.lwjgl.glfw.GLFW.GLFW_MOUSE_BUTTON_LEFT;
+import static org.lwjgl.glfw.GLFW.GLFW_MOUSE_BUTTON_RIGHT;
 
 /**
  * Shared logic for handling key/mouse input while a binding is being captured
@@ -68,7 +72,11 @@ public final class MultiKeyBindingScreenHelper {
      */
     public static boolean handleMouseClicked(MultiKeyBindingScreen screen, KeyBindsList list,
             MouseButtonEvent mouseButtonEvent) {
+
         InputConstants.Key pressedKey = InputConstants.Type.MOUSE.getOrCreate(mouseButtonEvent.button());
+        boolean isLR = pressedKey.getValue() == GLFW_MOUSE_BUTTON_LEFT
+                || pressedKey.getValue() == GLFW_MOUSE_BUTTON_RIGHT;
+
         KeyMapping selectedKey = screen.getSelectedKey();
         MultiKeyBinding selectedMultiKeyBinding = screen.getSelectedMultiKeyBinding();
 
@@ -81,7 +89,8 @@ public final class MultiKeyBindingScreenHelper {
             ModifierManager.addModifier(selectedMultiKeyBinding.getId().toString(),
                     selectedMultiKeyBinding.getKey());
             MultiKeyBindingManager.setKeyBinding(selectedMultiKeyBinding, pressedKey);
-            screen.setSelectedMultiKeyBinding(null);
+            if (isLR) {screen.setSelectedMultiKeyBinding(null);}
+
             list.resetMappingAndUpdateButtons();
             return true;
         }
@@ -100,6 +109,7 @@ public final class MultiKeyBindingScreenHelper {
      */
     public static boolean handleKeyPressed(MultiKeyBindingScreen screen, KeyBindsList list, KeyEvent keyEvent) {
         InputConstants.Key pressedKey = InputConstants.getKey(keyEvent);
+
         KeyMapping selectedKey = screen.getSelectedKey();
         MultiKeyBinding selectedMultiKeyBinding = screen.getSelectedMultiKeyBinding();
 
